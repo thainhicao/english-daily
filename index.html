@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Daily – Học tiếng Anh mỗi ngày</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1b1e29" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Daily">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2433;--mut:#6b7280;--pri:#4f46e5;--pri2:#eef2ff;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--line:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1e29;--ink:#e8eaf2;--mut:#98a0b3;--pri:#818cf8;--pri2:#252a45;--line:#2c3040}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}
+.streak{font-weight:600;color:var(--warn)}
+nav{display:flex;gap:6px;padding:10px 20px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{border:0;background:transparent;color:var(--mut);padding:8px 14px;border-radius:999px;font-size:15px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri2);color:var(--pri);font-weight:600}
+main{max-width:720px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{text-align:center;padding:14px;border-radius:12px;background:var(--pri2)}
+.stat b{display:block;font-size:28px;color:var(--pri)}
+.stat span{font-size:13px;color:var(--mut)}
+button.btn{border:0;background:var(--pri);color:#fff;padding:11px 20px;border-radius:10px;font-size:15px;cursor:pointer;font-weight:600}
+button.btn.ghost{background:var(--pri2);color:var(--pri)}
+button.btn.sm{padding:6px 12px;font-size:13px}
+button.btn:disabled{opacity:.5;cursor:default}
+.fc{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none}
+.fc .en{font-size:36px;font-weight:700}
+.fc .ipa{color:var(--mut);margin-top:4px}
+.fc .vi{font-size:26px;color:var(--pri);margin-top:14px;font-weight:600}
+.fc .ex{color:var(--mut);font-style:italic;margin-top:10px}
+.hint{color:var(--mut);font-size:14px;margin-top:16px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rate button{border:0;padding:12px 4px;border-radius:10px;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.r1{background:var(--bad)}.r2{background:var(--warn)}.r3{background:var(--ok)}.r4{background:var(--pri)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:16px;cursor:pointer}
+.opt:hover{border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(220,38,38,.12)}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item small{color:var(--mut)}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--pri2);color:var(--pri)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
+.bars div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.bars i{display:block;background:var(--pri);border-radius:6px 6px 0 0;margin-bottom:4px;min-height:2px}
+.prog{height:8px;background:var(--pri2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--pri)}
+.big{font-size:44px;text-align:center}
+h2{margin:0 0 12px;font-size:20px}
+.center{text-align:center}
+.mt{margin-top:14px}
+/* Điện thoại: xếp menu thành lưới để thấy đủ 9 mục, không phải vuốt ngang */
+@media(max-width:640px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}
+nav button{padding:9px 2px;font-size:13px;border-radius:10px}
+main{padding:12px}.card{padding:16px}
+.opt,button.btn,.rate button{touch-action:manipulation}
+}
+</style>
+</head>
+<body>
+<header><h1>📚 English Daily</h1><div class="streak" id="streak"></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+/* ===== Dữ liệu mẫu ===== */
+const SEED = `hello|/həˈləʊ/|xin chào|Hello, how are you?
+thank you|/θæŋk juː/|cảm ơn|Thank you for your help.
+sorry|/ˈsɒri/|xin lỗi|I'm sorry I'm late.
+please|/pliːz/|làm ơn|Please sit down.
+important|/ɪmˈpɔːtnt/|quan trọng|This meeting is very important.
+available|/əˈveɪləbl/|có sẵn, rảnh|Are you available tomorrow?
+deadline|/ˈdedlaɪn/|hạn chót|The deadline is Friday.
+schedule|/ˈʃedjuːl/|lịch trình|Let me check my schedule.
+meeting|/ˈmiːtɪŋ/|cuộc họp|We have a meeting at 9 a.m.
+customer|/ˈkʌstəmə/|khách hàng|The customer is always right.
+price|/praɪs/|giá cả|What is the price of this machine?
+discount|/ˈdɪskaʊnt/|giảm giá|Can you give me a discount?
+quality|/ˈkwɒləti/|chất lượng|We focus on quality.
+delivery|/dɪˈlɪvəri/|giao hàng|Delivery takes three days.
+payment|/ˈpeɪmənt/|thanh toán|Payment is due next week.
+invoice|/ˈɪnvɔɪs/|hóa đơn|Please send me the invoice.
+contract|/ˈkɒntrækt/|hợp đồng|We signed the contract yesterday.
+agree|/əˈɡriː/|đồng ý|I agree with you.
+suggest|/səˈdʒest/|đề xuất|I suggest we start early.
+explain|/ɪkˈspleɪn/|giải thích|Can you explain this to me?
+improve|/ɪmˈpruːv/|cải thiện|I want to improve my English.
+develop|/dɪˈveləp/|phát triển|They develop new software.
+manage|/ˈmænɪdʒ/|quản lý, xoay xở|She manages a small team.
+reduce|/rɪˈdjuːs/|giảm|We need to reduce costs.
+increase|/ɪnˈkriːs/|tăng|Sales increased by 20%.
+Prefer|/prɪˈfɜː/|thích hơn|I prefer tea to coffee.
+recommend|/ˌrekəˈmend/|giới thiệu, khuyên|I recommend this restaurant.
+experience|/ɪkˈspɪəriəns/|kinh nghiệm|I have five years of experience.
+opportunity|/ˌɒpəˈtjuːnəti/|cơ hội|This is a great opportunity.
+challenge|/ˈtʃælɪndʒ/|thử thách|Learning a language is a challenge.
+decision|/dɪˈsɪʒn/|quyết định|It was a difficult decision.
+environment|/ɪnˈvaɪrənmənt/|môi trường|We must protect the environment.
+knowledge|/ˈnɒlɪdʒ/|kiến thức|Knowledge is power.
+habit|/ˈhæbɪt/|thói quen|Reading is a good habit.
+goal|/ɡəʊl/|mục tiêu|My goal is to speak fluently.
+progress|/ˈprəʊɡres/|tiến bộ|You are making great progress.
+borrow|/ˈbɒrəʊ/|mượn|Can I borrow your pen?
+lend|/lend/|cho mượn|Could you lend me some money?
+remember|/rɪˈmembə/|nhớ|I can't remember his name.
+forget|/fəˈɡet/|quên|Don't forget your keys.
+expensive|/ɪkˈspensɪv/|đắt|This bag is too expensive.
+cheap|/tʃiːp/|rẻ|The hotel was cheap.
+comfortable|/ˈkʌmftəbl/|thoải mái|This chair is very comfortable.
+dangerous|/ˈdeɪndʒərəs/|nguy hiểm|It's dangerous to swim here.
+ability|/əˈbɪləti/|khả năng|She has the ability to lead.
+appointment|/əˈpɔɪntmənt/|cuộc hẹn|I have a dentist appointment.
+receipt|/rɪˈsiːt/|biên lai|Keep the receipt.
+warranty|/ˈwɒrənti/|bảo hành|The machine has a one-year warranty.
+repair|/rɪˈpeə/|sửa chữa|We need to repair the engine.
+maintenance|/ˈmeɪntənəns/|bảo trì|Regular maintenance is essential.
+supplier|/səˈplaɪə/|nhà cung cấp|We changed our supplier.
+negotiate|/nɪˈɡəʊʃieɪt/|đàm phán|They negotiated the price.
+afford|/əˈfɔːd/|có đủ tiền để|I can't afford a new car.
+although|/ɔːlˈðəʊ/|mặc dù|Although it rained, we went out.
+however|/haʊˈevə/|tuy nhiên|However, I disagree.
+therefore|/ˈðeəfɔː/|vì vậy|He was ill; therefore, he stayed home.
+nevertheless|/ˌnevəðəˈles/|tuy nhiên, dù vậy|It was hard; nevertheless, we won.`;
+
+const INTERVALS=[0,1,2,4,8,16,35]; // ngày theo từng "hộp"
+const NEW_PER_DAY=10;
+const KEY='english-daily-v1';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}; // ngày theo giờ máy
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+
+/* ===== Lưu trữ ===== */
+let S=load();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.words)return s}catch(e){}
+  const words=SEED.split('\n').map((l,i)=>{const [en,ipa,vi,ex]=l.split('|');return {id:'s'+i,en:en.trim().toLowerCase(),ipa,vi,ex,box:-1,due:today()}});
+  return {words,log:{},streak:0,last:null,newToday:{d:today(),ids:[]}};
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function logReview(ok){
+  const t=today();S.log[t]=(S.log[t]||0)+1;
+  if(S.last!==t){S.streak=(S.last===addDays(t,-1))?S.streak+1:1;S.last=t}
+  save();
+}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const js=s=>esc(JSON.stringify(String(s??''))); // chuỗi an toàn để đặt trong onclick="..."
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== Phát âm ===== */
+function speak(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+
+/* ===== Hàng đợi ôn tập ===== */
+function queue(){
+  if(S.newToday.d!==today())S.newToday={d:today(),ids:[]};
+  const t=today();
+  const due=S.words.filter(w=>w.box>=0&&w.due<=t);
+  const doneNew=S.newToday.ids;
+  const fresh=S.words.filter(w=>w.box<0&&!doneNew.includes(w.id)).slice(0,Math.max(0,NEW_PER_DAY-doneNew.length));
+  return shuffle(due).concat(fresh);
+}
+function grade(w,r){ // r: 1 chưa nhớ, 2 khó, 3 nhớ, 4 dễ
+  if(w.box<0){S.newToday.ids.push(w.id);w.box=0}
+  if(r===1)w.box=0;else if(r===2)w.box=Math.max(1,w.box);else if(r===3)w.box=Math.min(6,w.box+1);else w.box=Math.min(6,w.box+2);
+  w.due=r===1?t0():addDays(today(),INTERVALS[w.box]||1);
+  logReview();
+}
+const t0=()=>today();
+
+/* ===== Giao diện ===== */
+const TABS=[['home','🏠 Hôm nay'],['learn','🃏 Flashcard'],['quiz','✅ Trắc nghiệm'],['dict','🎧 Nghe & gõ'],['talk','🎤 Luyện nói'],['dlg','💬 Hội thoại'],['ai','🤖 Hội thoại AI'],['words','📖 Từ của tôi'],['stats','📈 Tiến độ']];
+let tab='home',st={};
+const $=s=>document.querySelector(s);
+function render(){
+  $('#streak').textContent='🔥 '+(S.last===today()||S.last===addDays(today(),-1)?S.streak:0)+' ngày';
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+  ({home,learn,quiz,dict,talk,dlg,ai:aiView,words,stats})[tab]();
+}
+function go(t){tab=t;st={};render()}
+const app=h=>$('#app').innerHTML=h;
+
+function home(){
+  const q=queue(),learned=S.words.filter(w=>w.box>=3).length;
+  app(`<div class="card"><h2>Chào bạn 👋</h2>
+  <div class="grid">
+   <div class="stat"><b>${q.length}</b><span>từ cần học hôm nay</span></div>
+   <div class="stat"><b>${S.log[today()]||0}</b><span>lượt ôn hôm nay</span></div>
+   <div class="stat"><b>${learned}/${S.words.length}</b><span>từ đã thuộc</span></div>
+  </div>
+  <div class="row mt"><button class="btn" onclick="go('learn')">Bắt đầu học</button>
+  <button class="btn ghost" onclick="go('quiz')">Làm trắc nghiệm</button></div></div>
+  <div class="card"><b>Cách học hiệu quả</b><p class="hint" style="margin:6px 0 0">Mỗi ngày học ${NEW_PER_DAY} từ mới + ôn các từ đến hạn. App tự lặp lại từ khó nhiều hơn (lặp lại ngắt quãng). Chỉ cần 10–15 phút mỗi ngày, đều đặn quan trọng hơn học nhiều một lúc. Thêm từ bạn gặp trong công việc ở tab “Từ của tôi”.</p></div>`);
+}
+
+/* --- Flashcard --- */
+function learn(){
+  if(!st.q){st.q=queue();st.i=0;st.flip=false}
+  if(st.i>=st.q.length){
+    app(`<div class="card center"><div class="big">🎉</div><h2>Xong rồi!</h2><p class="hint">Bạn đã hoàn thành các từ hôm nay. Hẹn ngày mai nhé.</p><button class="btn" onclick="go('home')">Về trang chính</button></div>`);return}
+  const w=st.q[st.i];
+  app(`<div class="prog"><i style="width:${st.i/st.q.length*100}%"></i></div>
+  <div class="card fc" onclick="st.flip=!st.flip;learn()">
+   <div class="en">${esc(w.en)}</div><div class="ipa">${esc(w.ipa)}</div>
+   ${st.flip?`<div class="vi">${esc(w.vi)}</div><div class="ex">“${esc(w.ex)}”</div>`:`<div class="hint">Chạm để xem nghĩa</div>`}
+   ${w.box<0?'<span class="pill mt">Từ mới</span>':''}
+  </div>
+  <div class="row" style="margin-bottom:12px"><button class="btn ghost" onclick="speak(${js(w.en)})">🔊 Nghe từ</button>
+  <button class="btn ghost" onclick="speak(${js(w.ex)})">🔊 Nghe câu</button></div>
+  ${st.flip?`<div class="rate"><button class="r1" onclick="rate(1)">Chưa nhớ</button><button class="r2" onclick="rate(2)">Khó</button><button class="r3" onclick="rate(3)">Nhớ</button><button class="r4" onclick="rate(4)">Dễ</button></div>`:''}`);
+  if(!st.flip)speak(w.en);
+}
+function rate(r){grade(st.q[st.i],r);st.i++;st.flip=false;learn()}
+
+/* --- Trắc nghiệm --- */
+function quiz(){
+  if(S.words.length<4){app('<div class="card">Cần ít nhất 4 từ để làm trắc nghiệm.</div>');return}
+  if(!st.qs){
+    const pool=S.words.filter(w=>w.box>=0);
+    const base=(pool.length>=10?pool:S.words);
+    st.qs=shuffle(base).slice(0,10);st.i=0;st.score=0;st.ans=null;st.rev=Math.random()<.5;
+  }
+  if(st.i>=st.qs.length){
+    app(`<div class="card center"><div class="big">${st.score>=8?'🏆':st.score>=5?'👍':'💪'}</div><h2>${st.score}/${st.qs.length} câu đúng</h2><button class="btn" onclick="go('quiz')">Làm bộ khác</button></div>`);return}
+  const w=st.qs[st.i];
+  if(!st.opts){st.opts=shuffle([w,...shuffle(S.words.filter(x=>x.id!==w.id)).slice(0,3)])}
+  const show=st.rev?w.vi:w.en, key=x=>st.rev?x.en:x.vi;
+  app(`<div class="prog"><i style="width:${st.i/st.qs.length*100}%"></i></div>
+  <div class="card"><div class="hint">Câu ${st.i+1}/${st.qs.length} · ${st.rev?'Chọn từ tiếng Anh đúng':'Chọn nghĩa đúng'}</div>
+  <h2 style="font-size:30px;margin:10px 0 14px">${esc(show)} ${st.rev?'':`<button class="btn ghost sm" onclick="speak(${js(w.en)})">🔊</button>`}</h2>
+  ${st.opts.map((o,i)=>`<button class="opt ${st.ans!==null?(o.id===w.id?'ok':(i===st.ans?'bad':'')):''}" ${st.ans!==null?'disabled':''} onclick="pick(${i})">${esc(key(o))}</button>`).join('')}
+  ${st.ans!==null?`<div class="hint">“${esc(w.ex)}”</div><button class="btn mt" onclick="st.i++;st.ans=null;st.opts=null;st.rev=Math.random()<.5;quiz()">Tiếp tục →</button>`:''}</div>`);
+}
+function pick(i){
+  const w=st.qs[st.i];st.ans=i;const ok=st.opts[i].id===w.id;
+  if(ok)st.score++;else{w.box=0;w.due=today()}
+  logReview();if(st.rev===false)speak(w.en);quiz();
+}
+
+/* --- Nghe & gõ --- */
+function dict(){
+  if(!st.dq){st.dq=shuffle(S.words).slice(0,10);st.i=0;st.score=0;st.res=null}
+  if(st.i>=st.dq.length){
+    app(`<div class="card center"><div class="big">🎧</div><h2>${st.score}/${st.dq.length} từ viết đúng</h2><button class="btn" onclick="go('dict')">Luyện tiếp</button></div>`);return}
+  const w=st.dq[st.i];
+  app(`<div class="prog"><i style="width:${st.i/st.dq.length*100}%"></i></div>
+  <div class="card center"><div class="hint">Nghe và gõ lại từ bạn nghe được (${st.i+1}/${st.dq.length})</div>
+  <div class="row mt" style="justify-content:center"><button class="btn" onclick="speak(${js(w.en)})">🔊 Nghe</button></div>
+  <p class="hint">Gợi ý nghĩa: <b>${esc(w.vi)}</b></p>
+  <input id="ans" placeholder="Gõ từ tiếng Anh..." autocomplete="off" autocapitalize="off" ${st.res?'disabled':''} onkeydown="if(event.key==='Enter')checkDict()">
+  ${st.res?`<p style="font-size:20px;color:var(--${st.res==='ok'?'ok':'bad'})">${st.res==='ok'?'✅ Chính xác!':'❌ Đáp án: <b>'+esc(w.en)+'</b>'}</p><button class="btn" onclick="st.i++;st.res=null;dict()">Tiếp tục →</button>`:`<button class="btn mt" onclick="checkDict()">Kiểm tra</button>`}</div>`);
+  if(!st.res){$('#ans').focus();if(!st.said){speak(w.en);st.said=1}}
+}
+function checkDict(){
+  const w=st.dq[st.i],v=$('#ans').value.trim().toLowerCase();if(!v)return;
+  st.said=0;
+  if(v===w.en){st.res='ok';st.score++}else{st.res='bad';w.box=0;w.due=today()}
+  logReview();dict();
+}
+
+/* --- Luyện nói --- */
+const PHRASES=[
+ ['Nice to meet you. My name is Amber.','Rất vui được gặp bạn. Tôi tên là Amber.'],
+ ['Could you speak a little more slowly, please?','Bạn nói chậm lại một chút được không?'],
+ ['I did not catch that. Could you repeat it?','Tôi chưa nghe rõ. Bạn nhắc lại được không?'],
+ ['What time is the meeting?','Mấy giờ họp vậy?'],
+ ['I would like to ask about the price.','Tôi muốn hỏi về giá.'],
+ ['Can you send me a quotation by email?','Bạn gửi báo giá qua email cho tôi được không?'],
+ ['How long does the delivery take?','Giao hàng mất bao lâu?'],
+ ['The machine has a one-year warranty.','Máy được bảo hành một năm.'],
+ ['I will get back to you as soon as possible.','Tôi sẽ phản hồi bạn sớm nhất có thể.'],
+ ['Let me check and let you know tomorrow.','Để tôi kiểm tra rồi báo bạn vào ngày mai.'],
+ ['Thank you for your patience.','Cảm ơn bạn đã kiên nhẫn chờ.'],
+ ['I am sorry for the inconvenience.','Xin lỗi vì sự bất tiện này.'],
+ ['Could you give me a better discount?','Bạn giảm giá thêm cho tôi được không?'],
+ ['We can arrange payment in two installments.','Chúng tôi có thể chia thanh toán làm hai đợt.'],
+ ['Please let me know if you have any questions.','Nếu có câu hỏi gì xin cho tôi biết.']
+].map(([t,vi])=>({t,vi}));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const NOSR='Máy này chưa chấm được giọng nói trong app. Bạn vẫn nghe mẫu rồi nói theo được. Muốn chấm điểm: trên iPhone mở link bằng Safari, trên máy tính dùng Chrome hoặc Edge.';
+const srErr=e=>({'not-allowed':'Chưa dùng được micro. Hãy cho phép micro; trên iPhone, nếu vẫn không được thì mở link bằng Safari.','service-not-allowed':NOSR,'no-speech':'Không nghe thấy gì, thử nói lại nhé.','network':'Chấm giọng nói cần có mạng.','audio-capture':'Không tìm thấy micro.'}[e]||'Lỗi nhận diện: '+e);
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9'\s]/g,' ').split(/\s+/).filter(Boolean);
+function cmp(target,said){ // so khớp theo LCS, trả về mảng đúng/sai cho từng từ của câu mẫu
+  const a=norm(target),b=norm(said),n=a.length,m=b.length;
+  const d=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return {words:a,hit,score:n?Math.round(d[0][0]/n*100):0};
+}
+function talk(){
+  if(!st.tm)st.tm='sent';
+  if(!st.tq){
+    st.tq=st.tm==='word'
+      ?shuffle(S.words).slice(0,10).map(w=>({t:w.en,vi:w.vi}))
+      :shuffle(PHRASES.concat(S.words.filter(w=>w.ex).map(w=>({t:w.ex,vi:'Ví dụ của từ “'+w.en+'”'})))).slice(0,10);
+    st.i=0;st.res=null;st.sc=[];st.err=''}
+  const tabs=`<div class="row" style="margin-bottom:12px"><button class="btn ${st.tm==='sent'?'':'ghost'}" onclick="setTm('sent')">Đọc câu</button><button class="btn ${st.tm==='word'?'':'ghost'}" onclick="setTm('word')">Đọc từ</button></div>`;
+  if(st.i>=st.tq.length){
+    const avg=Math.round(st.sc.reduce((a,b)=>a+b,0)/Math.max(1,st.sc.filter(x=>x!=null).length));
+    const did=st.sc.filter(x=>x!=null).length;
+    app(tabs+`<div class="card center"><div class="big">${!did?'🎉':avg>=80?'🏆':avg>=50?'👍':'💪'}</div><h2>${did?`Điểm trung bình: ${avg}%`:'Xong 10 câu!'}</h2><button class="btn" onclick="setTm(st.tm)">Luyện bộ khác</button></div>`);return}
+  const q=st.tq[st.i];
+  let result='';
+  if(st.res){
+    result=`<div class="mt" style="font-size:20px">${st.res.words.map((w,k)=>`<span style="color:var(--${st.res.hit[k]?'ok':'bad'});font-weight:600">${esc(w)}</span>`).join(' ')}</div>
+    <p class="hint">Bạn nói: “${esc(st.res.said)}” · Điểm: <b>${st.res.score}%</b> ${st.res.score>=80?'🎉 Tốt lắm!':'— chữ đỏ là phần chưa khớp, thử lại nhé.'}</p>
+    <div class="row"><button class="btn ghost" onclick="st.res=null;talk()">Nói lại</button><button class="btn" onclick="st.i++;st.res=null;talk()">Tiếp tục →</button></div>`;
+  }
+  app(tabs+`<div class="prog"><i style="width:${st.i/st.tq.length*100}%"></i></div>
+  <div class="card center"><div class="hint">${st.i+1}/${st.tq.length} · Nghe mẫu rồi đọc lại thật rõ</div>
+  <div style="font-size:${st.tm==='word'?36:24}px;font-weight:700;margin:12px 0 4px">${esc(q.t)}</div>
+  <div class="hint">${esc(q.vi)}</div>
+  <div class="row mt" style="justify-content:center"><button class="btn ghost" onclick="speak(st.tq[st.i].t)">🔊 Nghe mẫu</button>
+  ${SR?`<button class="btn" ${st.listening?'disabled':''} onclick="startRec()">${st.listening?'🎙 Đang nghe...':'🎤 Bấm và nói'}</button>`:''}</div>
+  ${SR?'':`<p class="hint">${NOSR}</p>`}
+  ${st.err?`<p style="color:var(--bad)">${esc(st.err)}</p>`:''}${result}
+  ${st.res||st.listening?'':`<button class="btn ghost mt" onclick="st.i++;st.err='';talk()">Câu tiếp theo →</button>`}</div>`);
+}
+function setTm(m){st.tm=m;st.tq=null;talk()}
+function startRec(){
+  speechSynthesis.cancel();
+  const q=st.tq[st.i],r=new SR();
+  r.lang='en-US';r.maxAlternatives=3;r.interimResults=false;
+  st.err='';st.listening=true;st.res=null;
+  r.onresult=e=>{
+    let best=null;
+    for(const alt of e.results[0]){const c=cmp(q.t,alt.transcript);c.said=alt.transcript;if(!best||c.score>best.score)best=c}
+    st.res=best;st.sc[st.i]=best.score;
+    if(best.score<50){const w=S.words.find(w=>w.en===q.t.toLowerCase());if(w){w.box=0;w.due=today()}}
+    logReview();
+  };
+  r.onerror=e=>{st.err=srErr(e.error)};
+  r.onend=()=>{st.listening=false;if(tab==='talk')talk()};
+  try{r.start();talk()}catch(e){st.listening=false;st.err='Không bật được micro.';talk()}
+}
+
+/* --- Hội thoại nhập vai --- */
+const DIALOGS=[
+{title:'☕ Làm quen & trò chuyện',desc:'Gặp một người mới',turns:[
+ ['o','Hi! I don\'t think we have met. I\'m David.','Chào! Tôi nghĩ chúng ta chưa gặp nhau. Tôi là David.'],
+ ['me','Nice to meet you, David. My name is Amber.','Rất vui được gặp anh. Tôi tên là Amber.'],
+ ['o','Nice to meet you too. What do you do?','Tôi cũng vậy. Bạn làm nghề gì?'],
+ ['me','I work for a machinery company in Vietnam.','Tôi làm cho một công ty máy móc ở Việt Nam.'],
+ ['o','That sounds interesting. Do you enjoy it?','Nghe thú vị đấy. Bạn có thích không?'],
+ ['me','Yes, I do. I learn something new every day.','Có chứ. Ngày nào tôi cũng học được điều mới.']]},
+{title:'💼 Khách hỏi giá máy',desc:'Tư vấn bán hàng cho khách nước ngoài',turns:[
+ ['o','Good morning. I am interested in your machines.','Chào buổi sáng. Tôi quan tâm đến máy của bạn.'],
+ ['me','Good morning. How can I help you?','Chào anh. Tôi có thể giúp gì cho anh?'],
+ ['o','Could you tell me the price of this model?','Bạn cho tôi biết giá của model này được không?'],
+ ['me','The price is ten thousand dollars, including delivery.','Giá là mười nghìn đô, đã gồm giao hàng.'],
+ ['o','That is a bit expensive. Can you give me a discount?','Hơi đắt. Bạn giảm giá được không?'],
+ ['me','I can offer you five percent if you order this month.','Tôi có thể giảm năm phần trăm nếu anh đặt hàng trong tháng này.'],
+ ['o','That sounds fair. What about the warranty?','Nghe hợp lý. Còn bảo hành thì sao?'],
+ ['me','The machine has a one-year warranty.','Máy được bảo hành một năm.']]},
+{title:'📞 Hẹn lịch họp',desc:'Sắp xếp thời gian qua điện thoại',turns:[
+ ['o','Hello, this is Anna. I would like to schedule a meeting.','Xin chào, tôi là Anna. Tôi muốn hẹn một cuộc họp.'],
+ ['me','Sure. When are you available?','Được ạ. Khi nào chị rảnh?'],
+ ['o','How about Thursday at ten?','Thứ Năm lúc mười giờ thì sao?'],
+ ['me','Let me check my schedule. Yes, that works for me.','Để tôi xem lịch. Vâng, giờ đó được.'],
+ ['o','Great. Could you send me the agenda by email?','Tuyệt. Bạn gửi chương trình họp qua email cho tôi được không?'],
+ ['me','Of course. I will send it this afternoon.','Dĩ nhiên. Chiều nay tôi sẽ gửi.']]},
+{title:'🛠 Xử lý sự cố sau bán',desc:'Khách báo máy bị hỏng',turns:[
+ ['o','Hello, the machine you sold us has stopped working.','Xin chào, máy bạn bán cho chúng tôi đã ngừng hoạt động.'],
+ ['me','I am sorry to hear that. Could you describe the problem?','Tôi rất tiếc. Bạn mô tả sự cố giúp tôi được không?'],
+ ['o','It makes a loud noise and then it shuts down.','Nó kêu rất to rồi tự tắt.'],
+ ['me','I will send a technician to repair it tomorrow.','Ngày mai tôi sẽ cử kỹ thuật viên đến sửa.'],
+ ['o','Thank you. Is it covered by the warranty?','Cảm ơn. Việc này có nằm trong bảo hành không?'],
+ ['me','Yes, it is. There is no extra charge.','Có ạ. Không tính thêm phí.']]}
+].map(d=>({...d,turns:d.turns.map(([w,t,vi])=>({w,t,vi}))}));
+
+function dlg(){
+  if(st.d==null){
+    app(`<div class="card"><h2>Chọn tình huống</h2><p class="hint">Đối tác nói bằng tiếng Anh, bạn đọc to phần của mình. Cần micro và mạng nếu muốn chấm điểm.</p>
+    ${DIALOGS.map((d,i)=>`<button class="opt" onclick="startDlg(${i})"><b>${d.title}</b><br><small>${d.desc} · ${d.turns.filter(t=>t.w==='me').length} lượt bạn nói</small></button>`).join('')}</div>`);return}
+  const D=DIALOGS[st.d],T=D.turns,k=st.k;
+  const mine=T.filter(t=>t.w==='me').length;
+  if(k>=T.length){
+    const v=Object.values(st.dsc),avg=Math.round(v.reduce((a,b)=>a+b,0)/Math.max(1,v.length));
+    app(`<div class="card center"><div class="big">${avg>=80?'🏆':avg>=50?'👍':'💪'}</div><h2>Hoàn thành: ${D.title}</h2>${v.length?`<p>Điểm trung bình: <b>${avg}%</b></p>`:'<p class="hint">Bạn chưa chấm điểm câu nào.</p>'}
+    <div class="row"><button class="btn ghost" onclick="startDlg(${st.d})">Làm lại</button><button class="btn" onclick="go('dlg')">Chọn tình huống khác</button></div></div>`);return}
+  const bubbles=T.slice(0,k+1).map((t,i)=>{
+    const me=t.w==='me';
+    return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:8px 0"><div style="max-width:82%;padding:10px 14px;border-radius:14px;background:${me?'var(--pri)':'var(--pri2)'};color:${me?'#fff':'var(--ink)'}">
+    ${me&&i===k?'':esc(t.t)}${me&&i===k?'<i>… đến lượt bạn</i>':''}<br><small style="opacity:.7">${esc(t.vi)}</small></div></div>`}).join('');
+  const cur=T[k];let ctl='';
+  if(cur.w==='o'){
+    ctl=`<div class="row"><button class="btn ghost" onclick="speak(DIALOGS[st.d].turns[st.k].t)">🔊 Nghe lại</button><button class="btn" onclick="st.k++;dlg()">Tiếp tục →</button></div>`;
+  }else{
+    ctl=`<div class="card" style="background:var(--pri2)"><div class="hint">Bạn nói:</div><div style="font-size:21px;font-weight:700">${esc(cur.t)}</div>
+    <div class="row mt"><button class="btn ghost" onclick="speak(DIALOGS[st.d].turns[st.k].t)">🔊 Nghe mẫu</button>
+    <button class="btn" ${st.listening?'disabled':''} onclick="recDlg()">${st.listening?'🎙 Đang nghe...':'🎤 Bấm và nói'}</button></div>
+    ${st.err?`<p style="color:var(--bad)">${esc(st.err)}</p>`:''}
+    ${st.res?`<div class="mt" style="font-size:18px">${st.res.words.map((w,j)=>`<span style="color:var(--${st.res.hit[j]?'ok':'bad'});font-weight:600">${esc(w)}</span>`).join(' ')}</div>
+     <p class="hint">Điểm: <b>${st.res.score}%</b> ${st.res.score>=80?'🎉':'— thử nói lại nhé'}</p>`:''}</div>
+    <div class="row"><button class="btn ghost" onclick="st.res=null;st.k++;dlg()">Bỏ qua</button>${st.res?`<button class="btn" onclick="st.res=null;st.k++;dlg()">Tiếp tục →</button>`:''}</div>`;
+  }
+  app(`<div class="prog"><i style="width:${k/T.length*100}%"></i></div><div class="card"><div class="hint">${D.title}</div>${bubbles}</div>${ctl}`);
+  if(cur.w==='o'&&st.spoken!==k){st.spoken=k;speak(cur.t)}
+}
+function startDlg(i){st={d:i,k:0,dsc:{},res:null,err:''};dlg()}
+function recDlg(){
+  if(!SR){alert(NOSR);return}
+  speechSynthesis.cancel();
+  const k=st.k,target=DIALOGS[st.d].turns[k].t,r=new SR();
+  r.lang='en-US';r.maxAlternatives=3;r.interimResults=false;
+  st.err='';st.listening=true;st.res=null;
+  r.onresult=e=>{
+    let best=null;
+    for(const alt of e.results[0]){const c=cmp(target,alt.transcript);c.said=alt.transcript;if(!best||c.score>best.score)best=c}
+    st.res=best;st.dsc[k]=Math.max(st.dsc[k]||0,best.score);logReview();
+  };
+  r.onerror=e=>{st.err=srErr(e.error)};
+  r.onend=()=>{st.listening=false;if(tab==='dlg'&&st.k===k)dlg()};
+  try{r.start();dlg()}catch(e){st.listening=false;st.err='Không bật được micro.';dlg()}
+}
+
+/* --- Hội thoại với AI (Claude) --- */
+const AIKEY='english-daily-apikey',AIMODEL='claude-haiku-5-5';
+const SCEN=[
+ ['Trò chuyện tự do','You are Emma, a friendly native English speaker chatting casually about daily life, hobbies and travel.'],
+ ['Khách hỏi mua máy','You are Mr. David, a foreign customer visiting a Vietnamese machinery company. The learner is the sales person. Ask about models, price, discount, delivery time, payment and warranty.'],
+ ['Phỏng vấn xin việc','You are an interviewer at an international company. The learner is the job candidate.'],
+ ['Đi du lịch','You are a hotel receptionist, airport staff or local helper. The learner is a traveler who needs help.'],
+ ['Đàm phán với nhà cung cấp','You are a foreign supplier. The learner is a buyer negotiating price, quantity and payment terms.']];
+let AI={sc:null,lv:'B1',msgs:[],ui:[],busy:false,err:''};
+function aiView(){
+  const key=localStorage.getItem(AIKEY);
+  if(!key){
+    app(`<div class="card"><h2>🤖 Hội thoại với AI</h2>
+    <p class="hint">Cần API key của Anthropic (lấy ở console.anthropic.com). Key được lưu <b>trong trình duyệt của bạn</b> và chỉ gửi tới api.anthropic.com. Mỗi lượt chat tốn rất ít phí (dùng model nhỏ ${AIMODEL}). Đừng dùng máy chung.</p>
+    <input id="k" type="password" placeholder="sk-ant-..." autocomplete="off">
+    <button class="btn mt" onclick="saveKey()">Lưu key</button></div>`);return}
+  if(AI.sc===null){
+    app(`<div class="card"><h2>Chọn tình huống</h2>
+    <select id="sc">${SCEN.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')}</select>
+    <div class="mt"><select id="lv"><option value="A2">Trình độ A2 – cơ bản</option><option value="B1" selected>Trình độ B1 – trung cấp</option><option value="B2">Trình độ B2 – khá</option></select></div>
+    <div class="row mt"><button class="btn" onclick="aiStart()">Bắt đầu</button><button class="btn ghost" onclick="localStorage.removeItem(AIKEY);aiView()">Xóa API key</button></div></div>`);return}
+  app(`<div class="card"><div class="row" style="align-items:center"><div class="hint" style="flex:3">${SCEN[AI.sc][0]} · ${AI.lv}</div>
+    <button class="btn ghost sm" style="flex:1" onclick="AI.sc=null;AI.msgs=[];AI.ui=[];aiView()">Đổi tình huống</button></div>
+    <div id="msgs" style="margin-top:8px"></div></div>
+    <div class="card"><div class="row" style="flex-wrap:nowrap"><input id="inp" placeholder="Gõ tiếng Anh hoặc bấm 🎤..." autocomplete="off" onkeydown="if(event.key==='Enter')aiSend()" style="flex:4">
+    <button class="btn ghost" style="flex:0 0 52px;min-width:52px" onclick="aiMic()">🎤</button><button class="btn" style="flex:0 0 70px;min-width:70px" onclick="aiSend()">Gửi</button></div>
+    <div class="hint" id="aistat"></div></div>`);
+  aiRefresh();
+}
+function saveKey(){const k=$('#k').value.trim();if(!k.startsWith('sk-ant-')){alert('Key không đúng định dạng (bắt đầu bằng sk-ant-).');return}localStorage.setItem(AIKEY,k);aiView()}
+function aiRefresh(){
+  const m=$('#msgs');if(!m)return;
+  m.innerHTML=AI.ui.map(u=>{const me=u.who==='me';
+    return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:8px 0"><div style="max-width:84%;padding:10px 14px;border-radius:14px;background:${me?'var(--pri)':'var(--pri2)'};color:${me?'#fff':'var(--ink)'}">${esc(u.text)}
+    ${!me?` <a href="#" onclick="speak(AI.ui[${AI.ui.indexOf(u)}].text);return false" style="text-decoration:none">🔊</a>`:''}
+    ${u.fix?`<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.2);font-size:14px">✏️ <b>${esc(u.fix)}</b>${u.tip?`<br><span style="opacity:.9">${esc(u.tip)}</span>`:''}</div>`:''}</div></div>`}).join('')
+   +(AI.busy?'<div class="hint">AI đang trả lời...</div>':'')+(AI.err?`<div style="color:var(--bad)">${esc(AI.err)}</div>`:'');
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function aiStart(){
+  AI.sc=+$('#sc').value;AI.lv=$('#lv').value;AI.msgs=[{role:'user',content:'Please begin the role-play with your opening line.'}];AI.ui=[];AI.err='';
+  aiView();aiCall();
+}
+function aiSend(){
+  const i=$('#inp'),t=i.value.trim();if(!t||AI.busy)return;
+  i.value='';AI.ui.push({who:'me',text:t});AI.msgs.push({role:'user',content:t});aiRefresh();aiCall();
+}
+async function aiCall(){
+  AI.busy=true;AI.err='';aiRefresh();
+  const sys=`${SCEN[AI.sc][1]}
+You are role-playing with a Vietnamese learner of English at CEFR level ${AI.lv}. Stay in character. Use vocabulary and grammar suited to ${AI.lv}. Keep each reply to 1-3 short sentences and end with a question or prompt so the conversation continues.
+Reply ONLY with a JSON object, no other text: {"reply":"your in-character reply in English","fix":"the learner's last message rewritten correctly and naturally, or empty string if it was already fine","tip":"one short explanation of the main mistake in Vietnamese, or empty string"}`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':localStorage.getItem(AIKEY),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:AIMODEL,max_tokens:500,system:sys,messages:AI.msgs})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(r.status===401?'API key không hợp lệ. Hãy xóa key và nhập lại.':(d.error&&d.error.message)||('Lỗi '+r.status));
+    const raw=d.content.map(c=>c.text||'').join('');
+    let o;try{o=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch(e){o={reply:raw,fix:'',tip:''}}
+    AI.msgs.push({role:'assistant',content:raw});
+    const lastMe=[...AI.ui].reverse().find(u=>u.who==='me');
+    if(lastMe&&AI.msgs.length>2&&o.fix&&o.fix.trim().toLowerCase()!==lastMe.text.trim().toLowerCase()){lastMe.fix=o.fix;lastMe.tip=o.tip}
+    AI.ui.push({who:'ai',text:o.reply});speak(o.reply);logReview();
+  }catch(e){AI.err=e instanceof TypeError?'Không kết nối được. Kiểm tra internet nhé.':e.message;AI.msgs.pop();if(AI.msgs.length&&AI.ui.length&&AI.ui[AI.ui.length-1].who==='me'){const t=AI.ui.pop().text;if($('#inp'))$('#inp').value=t}}
+  AI.busy=false;aiRefresh();
+}
+function aiMic(){
+  if(!SR){alert('Chưa dùng được micro trong app. Bạn gõ câu trả lời, hoặc bấm nút micro trên bàn phím điện thoại để đọc.');return}
+  speechSynthesis.cancel();const r=new SR();r.lang='en-US';r.interimResults=false;
+  $('#aistat').textContent='🎙 Đang nghe...';
+  r.onresult=e=>{$('#inp').value=e.results[0][0].transcript;aiSend()};
+  r.onerror=e=>{const s=$('#aistat');if(s)s.textContent=srErr(e.error)};
+  r.onend=()=>{const s=$('#aistat');if(s&&s.textContent.startsWith('🎙'))s.textContent=''};
+  try{r.start()}catch(e){}
+}
+
+/* --- Danh sách từ --- */
+function words(){
+  const f=(st.f||'').toLowerCase();
+  const list=S.words.filter(w=>!f||w.en.includes(f)||w.vi.toLowerCase().includes(f));
+  app(`<div class="card"><h2>Thêm từ mới</h2>
+  <div class="row"><input id="n_en" placeholder="Từ tiếng Anh"><input id="n_vi" placeholder="Nghĩa tiếng Việt"></div>
+  <div class="row mt"><input id="n_ipa" placeholder="Phiên âm (không bắt buộc)"><input id="n_ex" placeholder="Câu ví dụ (không bắt buộc)"></div>
+  <button class="btn mt" onclick="addWord()">+ Thêm</button></div>
+  <div class="card"><div class="row" style="margin-bottom:8px"><input id="q" placeholder="🔍 Tìm từ..." value="${esc(st.f||'')}" oninput="st.f=this.value;words();const q=$('#q');q.focus();q.setSelectionRange(99,99)"></div>
+  <div class="hint">${list.length} từ</div>
+  ${list.slice(0,200).map(w=>`<div class="item"><div><b>${esc(w.en)}</b> <small>${esc(w.ipa)}</small><br><small>${esc(w.vi)}</small></div>
+   <div><button class="btn ghost sm" onclick="speak(${js(w.en)})">🔊</button> <button class="btn ghost sm" onclick="delWord('${w.id}')">🗑</button></div></div>`).join('')}</div>
+  <div class="card"><div class="row"><button class="btn ghost" onclick="exp()">⬇ Sao lưu (JSON)</button><button class="btn ghost" onclick="$('#imp').click()">⬆ Khôi phục</button></div>
+  <input type="file" id="imp" accept=".json" style="display:none" onchange="imp(this)"></div>`);
+}
+function addWord(){
+  const en=$('#n_en').value.trim().toLowerCase(),vi=$('#n_vi').value.trim();
+  if(!en||!vi){alert('Cần nhập từ tiếng Anh và nghĩa.');return}
+  if(S.words.some(w=>w.en===en)){alert('Từ này đã có rồi.');return}
+  S.words.unshift({id:'u'+Date.now(),en,ipa:$('#n_ipa').value.trim(),vi,ex:$('#n_ex').value.trim(),box:-1,due:today()});
+  save();words();
+}
+function delWord(id){if(confirm('Xóa từ này?')){S.words=S.words.filter(w=>w.id!==id);save();words()}}
+async function exp(){
+  // Điện thoại: mở bảng chia sẻ để lưu vào Tệp; máy tính: tải file về
+  const f=new File([JSON.stringify(S)],'english-daily-backup.json',{type:'application/json'});
+  if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));
+  a.download='english-daily-backup.json';a.click();
+}
+function imp(el){
+  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.words)throw 0;S=d;save();alert('Đã khôi phục!');go('home')}catch(e){alert('File không hợp lệ.')}};
+  r.readAsText(el.files[0]);
+}
+
+/* --- Tiến độ --- */
+function stats(){
+  const days=[...Array(7)].map((_,i)=>addDays(today(),i-6));
+  const mx=Math.max(1,...days.map(d=>S.log[d]||0));
+  const dist=[0,0,0,0];S.words.forEach(w=>{dist[w.box<0?0:w.box<3?1:w.box<6?2:3]++});
+  app(`<div class="card"><h2>7 ngày gần nhất</h2><div class="bars">${days.map(d=>`<div><i style="height:${(S.log[d]||0)/mx*80}px"></i>${S.log[d]||0}<br>${d.slice(8)}/${d.slice(5,7)}</div>`).join('')}</div></div>
+  <div class="card"><h2>Mức độ thuộc từ</h2><div class="grid">
+   <div class="stat"><b>${dist[0]}</b><span>Chưa học</span></div><div class="stat"><b>${dist[1]}</b><span>Đang học</span></div>
+   <div class="stat"><b>${dist[2]}</b><span>Khá chắc</span></div><div class="stat"><b>${dist[3]}</b><span>Đã thuộc</span></div></div>
+  <p class="hint">Chuỗi ngày học liên tiếp: <b>${S.streak}</b> ngày</p></div>`);
+}
+
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+// Học được khi mất mạng
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
