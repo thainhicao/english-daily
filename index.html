@@ -349,7 +349,7 @@ function gtRec(){
   r.onresult=e=>{if(st!==me||st.i!==k)return;let b=null;for(const a of e.results[0]){const c=gtCheck(x,a.transcript);if(!b||c.score>b.score)b=c}st.res=b;st.shown=true};
   r.onerror=e=>{if(st===me&&st.i===k)st.err=srErr(e.error)};
   r.onend=()=>{me.listening=false;if(st===me)gtDo()};
-  try{r.start()}catch(e){st.listening=false;st.err='Không bật được micro.'}
+  try{recGo(r)}catch(e){st.listening=false;st.err='Không bật được micro.'}
   gtDo();
 }
 
@@ -488,7 +488,19 @@ const PHRASES=[
 ].map(([t,vi])=>({t,vi}));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const NOSR='Máy này chưa chấm được giọng nói trong app. Bạn vẫn nghe mẫu rồi nói theo được. Muốn chấm điểm: trên iPhone mở link bằng Safari, trên máy tính dùng Chrome hoặc Edge.';
-const srErr=e=>({'not-allowed':'Chưa dùng được micro. Hãy cho phép micro; trên iPhone, nếu vẫn không được thì mở link bằng Safari.','service-not-allowed':NOSR,'no-speech':'Không nghe thấy gì, thử nói lại nhé.','network':'Chấm giọng nói cần có mạng.','audio-capture':'Không tìm thấy micro.'}[e]||'Lỗi nhận diện: '+e);
+// iPhone đôi khi mở micro mà không trả kết quả hoặc không báo đã dừng: tự kết thúc để nút không bị treo
+function recGo(r){
+  const res=r.onresult,err=r.onerror,end=r.onend;let got=false,done=false,t;
+  const fin=()=>{if(done)return;done=true;clearTimeout(t);if(!got)err({error:'no-speech'});end()};
+  const stuck=()=>{if(!got){got=true;err({error:'stuck'})}fin();try{r.abort()}catch(e){}};
+  r.onresult=e=>{if(done)return;got=true;res(e);clearTimeout(t);t=setTimeout(()=>{fin();try{r.stop()}catch(e){}},700)};
+  r.onerror=e=>{if(done||got)return;got=true;err(e);clearTimeout(t);t=setTimeout(fin,700)};
+  r.onend=fin;
+  r.onstart=()=>{if(done||got)return;clearTimeout(t);t=setTimeout(stuck,12000)};
+  t=setTimeout(stuck,20000); // chờ lâu hơn vì lần đầu máy còn hỏi quyền micro
+  try{r.start()}catch(e){done=true;clearTimeout(t);throw e}
+}
+const srErr=e=>({'stuck':'Micro không phản hồi. Bạn thử lại; nếu vẫn vậy thì mở link bằng Safari để chấm điểm, hoặc cứ nghe mẫu, đọc theo rồi qua câu tiếp.','aborted':'Micro bị ngắt giữa chừng, thử lại nhé.','not-allowed':'Chưa dùng được micro. Hãy cho phép micro; trên iPhone, nếu vẫn không được thì mở link bằng Safari.','service-not-allowed':NOSR,'no-speech':'Không nghe thấy gì, thử nói lại nhé.','network':'Chấm giọng nói cần có mạng.','audio-capture':'Không tìm thấy micro.'}[e]||'Lỗi nhận diện: '+e);
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9'\s]/g,' ').split(/\s+/).filter(Boolean);
 function cmp(target,said){ // so khớp theo LCS, trả về mảng đúng/sai cho từng từ của câu mẫu
   const a=norm(target),b=norm(said),n=a.length,m=b.length;
@@ -542,7 +554,7 @@ function startRec(){
   };
   r.onerror=e=>{st.err=srErr(e.error)};
   r.onend=()=>{st.listening=false;if(tab==='talk')talk()};
-  try{r.start();talk()}catch(e){st.listening=false;st.err='Không bật được micro.';talk()}
+  try{recGo(r);talk()}catch(e){st.listening=false;st.err='Không bật được micro.';talk()}
 }
 
 /* --- Hội thoại nhập vai --- */
@@ -583,17 +595,17 @@ function dlg(){
   if(st.d==null){
     app(`<div class="card"><h2>Chọn tình huống</h2><p class="hint">Đối tác nói bằng tiếng Anh, bạn đọc to phần của mình. Cần micro và mạng nếu muốn chấm điểm.</p>
     ${DIALOGS.map((d,i)=>`<button class="opt" onclick="startDlg(${i})"><b>${d.title}</b><br><small>${d.desc} · ${d.turns.filter(t=>t.w==='me').length} lượt bạn nói</small></button>`).join('')}</div>`);return}
-  const D=DIALOGS[st.d],T=D.turns,k=st.k;
-  const mine=T.filter(t=>t.w==='me').length;
-  if(k>=T.length){
+  const D=DIALOGS[st.d],L=D.turns,k=st.k;
+  const mine=L.filter(t=>t.w==='me').length;
+  if(k>=L.length){
     const v=Object.values(st.dsc),avg=Math.round(v.reduce((a,b)=>a+b,0)/Math.max(1,v.length));
     app(`<div class="card center"><div class="big">${avg>=80?'🏆':avg>=50?'👍':'💪'}</div><h2>Hoàn thành: ${D.title}</h2>${v.length?`<p>Điểm trung bình: <b>${avg}%</b></p>`:'<p class="hint">Bạn chưa chấm điểm câu nào.</p>'}
     <div class="row"><button class="btn ghost" onclick="startDlg(${st.d})">Làm lại</button><button class="btn" onclick="go('dlg')">Chọn tình huống khác</button></div></div>`);return}
-  const bubbles=T.slice(0,k+1).map((t,i)=>{
+  const bubbles=L.slice(0,k+1).map((t,i)=>{
     const me=t.w==='me';
     return `<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:8px 0"><div style="max-width:82%;padding:10px 14px;border-radius:14px;background:${me?'var(--pri)':'var(--pri2)'};color:${me?'#fff':'var(--ink)'}">
     ${me&&i===k?'':T(t.t)}${me&&i===k?'<i>… đến lượt bạn</i>':''}<br><small style="opacity:.7">${esc(t.vi)}</small></div></div>`}).join('');
-  const cur=T[k];let ctl='';
+  const cur=L[k];let ctl='';
   if(cur.w==='o'){
     ctl=`<div class="row"><button class="btn ghost" onclick="speak(DIALOGS[st.d].turns[st.k].t)">🔊 Nghe lại</button><button class="btn" onclick="st.k++;dlg()">Tiếp tục →</button></div>`;
   }else{
@@ -605,7 +617,7 @@ function dlg(){
      <p class="hint">Điểm: <b>${st.res.score}%</b> ${st.res.score>=80?'🎉':'— thử nói lại nhé'}</p>`:''}</div>
     <div class="row"><button class="btn ghost" onclick="st.res=null;st.k++;dlg()">Bỏ qua</button>${st.res?`<button class="btn" onclick="st.res=null;st.k++;dlg()">Tiếp tục →</button>`:''}</div>`;
   }
-  app(`<div class="prog"><i style="width:${k/T.length*100}%"></i></div><div class="card"><div class="hint">${D.title}</div>${bubbles}</div>${ctl}`);
+  app(`<div class="prog"><i style="width:${k/L.length*100}%"></i></div><div class="card"><div class="hint">${D.title}</div>${bubbles}</div>${ctl}`);
   if(cur.w==='o'&&st.spoken!==k){st.spoken=k;speak(cur.t)}
 }
 function startDlg(i){st={d:i,k:0,dsc:{},res:null,err:''};dlg()}
@@ -622,7 +634,7 @@ function recDlg(){
   };
   r.onerror=e=>{st.err=srErr(e.error)};
   r.onend=()=>{st.listening=false;if(tab==='dlg'&&st.k===k)dlg()};
-  try{r.start();dlg()}catch(e){st.listening=false;st.err='Không bật được micro.';dlg()}
+  try{recGo(r);dlg()}catch(e){st.listening=false;st.err='Không bật được micro.';dlg()}
 }
 
 /* --- Hội thoại với AI (Claude) --- */
@@ -698,7 +710,7 @@ function aiMic(){
   r.onresult=e=>{$('#inp').value=e.results[0][0].transcript;aiSend()};
   r.onerror=e=>{const s=$('#aistat');if(s)s.textContent=srErr(e.error)};
   r.onend=()=>{const s=$('#aistat');if(s&&s.textContent.startsWith('🎙'))s.textContent=''};
-  try{r.start()}catch(e){}
+  try{recGo(r)}catch(e){}
 }
 
 /* --- Danh sách từ --- */
