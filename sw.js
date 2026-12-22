@@ -1,6 +1,6 @@
 // Lưu sẵn app để học được khi mất mạng. Khi sửa app, đổi số VERSION.
 // Tiến độ học nằm ở localStorage nên không bị ảnh hưởng.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PREFIX = 'engdaily-'; // khác tiền tố của app Cụm từ vì hai app chung tên miền
 const CACHE = PREFIX + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
