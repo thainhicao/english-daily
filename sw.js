@@ -1,9 +1,9 @@
 // Lưu sẵn app để học được khi mất mạng. Khi sửa app, đổi số VERSION.
 // Tiến độ học nằm ở localStorage nên không bị ảnh hưởng.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const PREFIX = 'engdaily-'; // khác tiền tố của app Cụm từ vì hai app chung tên miền
 const CACHE = PREFIX + VERSION;
-const FILES = ['./', 'index.html', 'tu-dien.js', 'cum-tu.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'tu-dien.js', 'cum-tu.js', 'thanh-ngu.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

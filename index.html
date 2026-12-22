@@ -82,6 +82,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}h3{margin:20px 0 6px;font-s
 
 <script src="tu-dien.js"></script>
 <script src="cum-tu.js"></script>
+<script src="thanh-ngu.js"></script>
 <script>
 /* ===== Dữ liệu mẫu ===== */
 const SEED = `hello|/həˈləʊ/|xin chào|Hello, how are you?
@@ -341,18 +342,19 @@ function gtRec(){
 const T=s=>'<span class="tw">'+String(s??'').split(/([A-Za-z\u00c0-\u024f]+(?:['’][A-Za-z]+)?)/).map((p,i)=>i%2?`<span class="w">${p}</span>`:esc(p)).join('')+'</span>';
 const lem=w=>{const r=dictFind(w);return r?r.base:w.toLowerCase()};
 const toks=s=>String(s).match(/[A-Za-z\u00c0-\u024f]+(?:['’][A-Za-z]+)?/g)||[];
+const pl=w=>{const x=w.toLowerCase();return /^(my|your|his|her|our|their)$/.test(x)?'my':/^(me|you|him|us|them)$/.test(x)?'me':x==='bit'?'bite':lem(w)};
 let PHX=null; // các cụm nhiều từ đã biết, để báo khi từ được bấm nằm trong một cụm
 function phrases(){
   if(PHX)return PHX;const seen=new Set(),out=[];
   const add=(en,vi)=>{const k=en.toLowerCase();if(!vi||seen.has(k)||/[.?!]$/.test(en))return;seen.add(k);
-    const all=toks(en),t=all.filter((w,i)=>!/^(someone|something|somewhere)$/i.test(w)&&!(i===0&&/^be$/i.test(w))).map(lem);
-    if(t.length>1&&t.length<7)out.push({en,vi,t,gap:/some(one|thing|where)/i.test(en)?3:0})};
+    const all=toks(en),t=all.filter((w,i)=>!/^(someone(['’]s)?|something|somewhere)$/i.test(w)&&!(i===0&&/^(be|a)$/i.test(w))).map(pl);
+    if(t.length>1&&t.length<8)out.push({en,vi,t,gap:/some(one|thing|where)/i.test(en)?3:0})};
   for(const p of [PH,GT])if(p)p.lessons.forEach(l=>l.items.forEach(x=>{if(x.k==='v')add(x.en,x.vi)}));
   S.words.forEach(w=>{if(w.en.includes(' '))add(w.en,w.vi)});
   return PHX=out.sort((a,b)=>b.t.length-a.t.length);
 }
 function phraseAt(sent,idx){
-  const s=toks(sent).map(lem);
+  const s=toks(sent).map(pl);
   for(const p of phrases())for(let i=0;i<s.length;i++){
     if(s[i]!==p.t[0])continue;const at=[i];
     for(let k=1;k<p.t.length;k++){let j=at[k-1]+1,m=j+p.gap;while(j<=m&&s[j]!==p.t[k])j++;if(j>m)break;at.push(j)}
