@@ -171,8 +171,24 @@ function speak(t,rate,done){
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||.9;if(done)u.onend=done;
-  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));if(v)u.voice=v;
+  const v=bestVoice();if(v){u.voice=v;u.lang=v.lang.replace('_','-')}
   speechSynthesis.speak(u);
+}
+// iPhone và máy Mac có sẵn nhiều giọng đùa, giọng robot: bỏ hết, chỉ giữ giọng người
+const VKEY='english-daily-voice';
+const BADV=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|pipe organ|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|agnes|bruce|vicki|victoria|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)(?![a-z])/i;
+const vScore=v=>{const n=v.name+' '+v.voiceURI;return (/^en[-_]US/i.test(v.lang)?40:/^en[-_]GB/i.test(v.lang)?10:0)
+  +(/premium|natural|neural/i.test(n)?30:/enhanced|siri/i.test(n)?25:0)+(/samantha|\bava\b|allison|\bzoe\b|google us|aria|jenny/i.test(n)?15:0)};
+const goodVoices=()=>speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)&&!BADV.test(v.name)&&!/eloquence/i.test(v.voiceURI)).sort((a,b)=>vScore(b)-vScore(a));
+function bestVoice(){const l=goodVoices();let k='';try{k=localStorage.getItem(VKEY)||''}catch(e){}return l.find(v=>v.voiceURI===k)||l[0]}
+const V_TRY='Hi! Nice to meet you. How was your weekend?';
+function setVoice(k){try{localStorage.setItem(VKEY,k)}catch(e){}speak(V_TRY)}
+function voiceCard(){
+  if(!('speechSynthesis' in window))return '';
+  const l=goodVoices(),b=bestVoice(),ct={US:'Mỹ',GB:'Anh',AU:'Úc',IN:'Ấn Độ',IE:'Ireland',ZA:'Nam Phi',CA:'Canada',NZ:'New Zealand'};
+  return `<div class="card"><h2>🔊 Giọng đọc</h2>${l.length?`<select aria-label="Chọn giọng đọc" onchange="setVoice(this.value)">${l.map(v=>{const c=v.lang.slice(3,5).toUpperCase();return `<option value="${esc(v.voiceURI)}" ${v===b?'selected':''}>${esc(v.name)} – ${ct[c]||esc(v.lang)}</option>`}).join('')}</select>
+  <button class="btn ghost mt" onclick="speak(V_TRY)">🔊 Nghe thử</button>`:'<p class="hint" style="margin:0">Máy chưa báo giọng tiếng Anh nào. App sẽ dùng giọng mặc định của máy.</p>'}
+  <p class="hint">Muốn giọng hay hơn trên iPhone: mở Cài đặt, tìm "Giọng nói" trong phần Trợ năng, chọn tiếng Anh rồi tải một giọng Nâng cao hoặc Cao cấp. Sau đó quay lại đây chọn giọng đó.</p></div>`;
 }
 
 /* ===== Hàng đợi ôn tập ===== */
@@ -730,10 +746,10 @@ function stats(){
   <div class="card"><h2>Mức độ thuộc từ</h2><div class="grid">
    <div class="stat"><b>${dist[0]}</b><span>Chưa học</span></div><div class="stat"><b>${dist[1]}</b><span>Đang học</span></div>
    <div class="stat"><b>${dist[2]}</b><span>Khá chắc</span></div><div class="stat"><b>${dist[3]}</b><span>Đã thuộc</span></div></div>
-  <p class="hint">Chuỗi ngày học liên tiếp: <b>${S.streak}</b> ngày</p></div>`);
+  <p class="hint">Chuỗi ngày học liên tiếp: <b>${S.streak}</b> ngày</p></div>${voiceCard()}`);
 }
 
-if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{if(tab==='stats'&&document.activeElement?.tagName!=='SELECT')stats()};
 render();
 // Học được khi mất mạng
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
